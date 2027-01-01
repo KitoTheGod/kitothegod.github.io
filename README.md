@@ -4,12 +4,6 @@ Home of my software projects, downloads and documentation.
 
 **Website:** [kitothegod.github.io](https://kitothegod.github.io)
 
-## Projects
-
-| Project | Description | Status |
-| --- | --- | --- |
-| Project name | One sentence on what it does | In development |
-
 ## Downloads
 
 Official builds are published only on this repository's
