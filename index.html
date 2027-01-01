@@ -1,20 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OwnVPN by KitoTheGod</title>
-  <style>
-    body { font: 18px/1.6 system-ui, sans-serif; max-width: 640px; margin: 10vh auto; padding: 0 20px; }
-    .btn { display: inline-block; padding: 14px 24px; background: #5b21b6; color: #fff; border-radius: 8px; text-decoration: none; }
-    code { word-break: break-all; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OwnVPN for Windows | KitoTheGod</title>
+<meta name="description" content="Download OwnVPN for Windows, an independent VPN app by KitoTheGod.">
+<meta name="theme-color" content="#12613f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='13' fill='%2312613f'/%3E%3Cpath d='M15 47V33a15 15 0 0 1 30 0v14' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='30' cy='34' r='5' fill='%2390ebb8'/%3E%3Cpath d='M30 34v13' stroke='%2390ebb8' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+:root{--green:#12613f;--deep:#0b3d28;--mint:#90ebb8;--ink:#14241c;--muted:#52645a;--line:#d9e4dd;--soft:#f3f8f5}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--green)}
+:focus-visible{outline:3px solid #2f9e6b;outline-offset:3px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand svg{width:36px}
+nav{display:flex;gap:26px}
+nav a{color:var(--muted);text-decoration:none;font-size:16px}
+nav a:hover{color:var(--green)}
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:48px;padding-top:88px;padding-bottom:88px}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px}
+.hero p{color:#cfe3d8;font-size:20px;max-width:30em;margin:0 0 32px}
+.btn{display:inline-block;padding:15px 28px;border-radius:10px;background:var(--mint);color:#08301f;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:#b0f4cd}
+.btn[aria-disabled=true]{background:#2b5a45;color:#d5e8dd;cursor:default}
+.hero .meta{font-size:15px;margin:16px 0 0}
+.art{justify-self:center;width:min(270px,70%)}
+section{padding:68px 0}
+h2{font-size:30px;letter-spacing:-.015em;line-height:1.2;margin:0 0 24px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.steps li{counter-increment:s;border-top:3px solid var(--green);padding-top:18px}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps b::before{content:counter(s) ". "}
+.steps span,.verify p{color:var(--muted)}
+.verify{background:var(--soft);border-block:1px solid var(--line)}
+.verify p{max-width:42em;margin:0 0 20px}
+dl{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 24px}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0}
+dl div+div{border-top:1px solid var(--line)}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+code{font:15px/1.5 Consolas,ui-monospace,monospace}
+footer{padding:32px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:52px;padding-bottom:56px}.art{display:none}.steps{grid-template-columns:1fr}nav{gap:16px}section{padding:48px 0}dl div{grid-template-columns:1fr;gap:2px}}
+</style>
 </head>
 <body>
-  <h1>OwnVPN</h1>
-  <p>A VPN app made by KitoTheGod.</p>
-  <p><a class="btn" href="https://github.com/kitothegod/kitothegod.github.io/releases/latest/download/OwnVPN-windows.exe">Download for Windows</a></p>
-  <p>SHA-256: <code>PASTE-HASH-HERE</code></p>
-  <p><small>Independent project. Not affiliated with OpenVPN Inc.</small></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 60 60"><rect width="60" height="60" rx="13" fill="#12613f"/><path d="M15 47V33a15 15 0 0 1 30 0v14" fill="none" stroke="#fff" stroke-width="6"/><circle cx="30" cy="34" r="5" fill="#90ebb8"/><path d="M30 34v13" stroke="#90ebb8" stroke-width="5"/></symbol></svg>
+
+<header><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#logo"/></svg>OwnVPN</a>
+  <nav><a href="#install">Install</a><a href="#verify">Verify</a><a href="https://github.com/kitothegod/kitothegod.github.io">GitHub</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>OwnVPN for Windows</h1>
+    <!-- EDIT: say in one sentence what the app actually does -->
+    <p>An independent VPN app, made by KitoTheGod.</p>
+    <a class="btn" id="dl" href="https://github.com/kitothegod/kitothegod.github.io/releases">Download for Windows</a>
+    <p class="meta" id="meta">Downloads are hosted on GitHub Releases.</p>
+  </div>
+  <svg class="art" viewBox="0 0 60 60" aria-hidden="true"><use href="#logo"/></svg>
+</div></div>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><b>Download</b><span>Get OwnVPN.exe using the button above.</span></li>
+    <li><b>Verify</b><span>Compare the file's checksum with the one below.</span></li>
+    <li><b>Run</b><span>Open OwnVPN.exe once the checksum matches.</span></li>
+  </ol>
+</div></section>
+
+<section id="verify" class="verify"><div class="wrap">
+  <h2>Verify your download</h2>
+  <p>Run this in PowerShell from your downloads folder. If the result doesn't match the SHA-256 below, delete the file.</p>
+  <dl>
+    <div><dt>Command</dt><dd><code>Get-FileHash .\OwnVPN.exe</code></dd></div>
+    <div><dt>Version</dt><dd id="ver">See GitHub Releases</dd></div>
+    <div><dt>SHA-256</dt><dd><code id="sha">See GitHub Releases</code></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Independent project. Not affiliated with OpenVPN Inc.</span>
+  <a href="https://github.com/kitothegod/kitothegod.github.io/issues">Report a problem</a>
+</div></footer>
+
+<script>
+// Fills in version, size and checksum from the latest GitHub release.
+(async () => {
+  const $ = id => document.getElementById(id);
+  try {
+    const r = await fetch('https://api.github.com/repos/kitothegod/kitothegod.github.io/releases/latest');
+    const d = r.ok ? await r.json() : null;
+    const a = d && d.assets.find(x => x.name === 'OwnVPN.exe');
+    if (a) {
+      $('dl').href = a.browser_download_url;
+      $('meta').textContent = `${d.tag_name}, ${(a.size / 1048576).toFixed(1)} MB, released ${new Date(d.published_at).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})}`;
+      $('ver').textContent = d.tag_name;
+      if (a.digest) $('sha').textContent = a.digest.replace('sha256:', '');
+    } else if (r.status === 404 || d) {
+      $('dl').removeAttribute('href');
+      $('dl').setAttribute('aria-disabled', 'true');
+      $('dl').textContent = 'Download coming soon';
+      $('meta').textContent = 'No release has been published yet.';
+      $('ver').textContent = $('sha').textContent = 'Not released yet';
+    }
+  } catch (e) { /* the static GitHub links still work */ }
+})();
+</script>
 </body>
 </html>
