@@ -71,9 +71,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <section id="install"><div class="wrap">
   <h2>Install</h2>
   <ol class="steps">
-    <li><b>Download</b><span>Get OwnVPN.exe using the button above.</span></li>
+    <li><b>Download</b><span>Get OwnVPN-windows.exe using the button above.</span></li>
     <li><b>Verify</b><span>Compare the file's checksum with the one below.</span></li>
-    <li><b>Run</b><span>Open OwnVPN.exe once the checksum matches.</span></li>
+    <li><b>Run</b><span>Open OwnVPN-windows.exe once the checksum matches.</span></li>
   </ol>
 </div></section>
 
@@ -81,7 +81,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   <h2>Verify your download</h2>
   <p>Run this in PowerShell from your downloads folder. If the result doesn't match the SHA-256 below, delete the file.</p>
   <dl>
-    <div><dt>Command</dt><dd><code>Get-FileHash .\OwnVPN.exe</code></dd></div>
+    <div><dt>Command</dt><dd><code>Get-FileHash .\OwnVPN-windows.exe</code></dd></div>
     <div><dt>Version</dt><dd id="ver">See GitHub Releases</dd></div>
     <div><dt>SHA-256</dt><dd><code id="sha">See GitHub Releases</code></dd></div>
   </dl>
@@ -100,13 +100,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   try {
     const r = await fetch('https://api.github.com/repos/kitothegod/kitothegod.github.io/releases/latest');
     const d = r.ok ? await r.json() : null;
-    const a = d && d.assets.find(x => x.name === 'OwnVPN.exe');
+    const a = d && d.assets.find(x => x.name === 'OwnVPN-windows.exe');
     if (a) {
       $('dl').href = a.browser_download_url;
       $('meta').textContent = `${d.tag_name}, ${(a.size / 1048576).toFixed(1)} MB, released ${new Date(d.published_at).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})}`;
       $('ver').textContent = d.tag_name;
       if (a.digest) $('sha').textContent = a.digest.replace('sha256:', '');
-    } else if (r.status === 404 || d) {
+    } else if (r.status === 404) {
       $('dl').removeAttribute('href');
       $('dl').setAttribute('aria-disabled', 'true');
       $('dl').textContent = 'Download coming soon';
