@@ -8,7 +8,6 @@ Home of my software projects, downloads and documentation.
 
 Official builds are published only on this repository's
 [Releases page](https://github.com/kitothegod/kitothegod.github.io/releases).
-Each release lists a SHA-256 checksum so you can verify your download.
 
 ## Support
 
